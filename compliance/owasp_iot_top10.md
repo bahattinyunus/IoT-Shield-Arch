@@ -1,24 +1,24 @@
-# OWASP IoT Top 10 | Architectural Mapping
+# OWASP IoT Top 10 | Mimari Eşleştirme
 
-This document provides a mapping of the **IoT-Shield-Arch** core pillars to the **OWASP IoT Top 10** vulnerabilities.
+Bu belge, **IoT-Shield-Arch** temel sütunlarının **OWASP IoT Top 10** zafiyetleriyle olan eşleşmesini sağlar.
 
-| Vulnerability (OWASP)                        | Architectural Mitigation (IoT-Shield-Arch)      | Priority |
-| -------------------------------------------- | ----------------------------------------------- | -------- |
-| **I1: Weak, Guessable or Hardcoded Passwords** | Use of **X.509 Device Certificates** instead of passwords. | Critical |
-| **I2: Insecure Network Services**           | Disabling non-essential ports (JTAG/UART/SSH) by default. | High     |
-| **I3: Insecure Ecosystem Interfaces**        | TLS 1.3 enforced for ALL Broker/Cloud communication. | High     |
-| **I4: Lack of Secure Update Mechanism**     | **Secure OTA** with PKI-based signature verification. | Critical |
-| **I5: Use of Outdated Components**          | Embedded **Anti-Rollback Protection** in the bootloader. | Medium   |
-| **I6: Insufficient Privacy Protection**     | Granular MQTT ACLs ensuring data "Least Privilege". | Medium   |
-| **I7: Insecure Data Transfer and Storage**  | **XTS-AES-256** for local storage (Flash Encryption).   | High     |
-| **I8: Lack of Device Management**           | Unique device identity via Hardware UID.        | Medium   |
-| **I9: Insecure Default Settings**           | "Secure by Default" initial configurations.    | High     |
-| **I10: Lack of Physical Hardening**         | Disabling physical debug ports in production.   | High     |
+| Zafiyet (OWASP)                              | Mimari Azaltma (IoT-Shield-Arch)                | Öncelik   |
+| -------------------------------------------- | ----------------------------------------------- | --------- |
+| **I1: Zayıf, Tahmin Edilebilir veya Gömülü Şifreler** | Parolalar yerine **X.509 Cihaz Sertifikaları** kullanımı. | Kritik    |
+| **I2: Güvensiz Ağ Servisleri**                | Kritik olmayan portların (JTAG/UART/SSH) varsayılan olarak kapatılması. | Yüksek    |
+| **I3: Güvensiz Ekosistem Arayüzleri**        | TÜM Broker/Bulut iletişimi için TLS 1.3 zorunluluğu. | Yüksek    |
+| **I4: Güvenli Güncelleme Mekanizması Eksikliği** | PKI tabanlı imza doğrulamasına sahip **Güvenli OTA**. | Kritik    |
+| **I5: Güncel Olmayan Bileşenlerin Kullanımı** | Bootloader'da gömülü **Anti-Rollback Koruması**. | Orta      |
+| **I6: Yetersiz Gizlilik Koruması**           | Veri "En Az Yetki" ilkesini sağlayan granüler MQTT ACL'leri. | Orta      |
+| **I7: Güvensiz Veri Transferi ve Depolama**  | Yerel depolama için **XTS-AES-256** (Flash Şifreleme). | Yüksek    |
+| **I8: Cihaz Yönetimi Eksikliği**             | Donanım UID üzerinden benzersiz cihaz kimliği.  | Orta      |
+| **I9: Güvensiz Varsayılan Ayarlar**           | "Varsayılan Olarak Güvenli" başlangıç konfigürasyonları. | Yüksek    |
+| **I10: Fiziksel Sertleştirme Eksikliği**     | Üretim aşamasında fiziksel debug portlarının devre dışı bırakılması. | Yüksek    |
 
 ---
 
-## 🔒 Focus: Secure OTA (I4)
-The **Secure OTA** pillar addresses one of the most common vectors in IoT attacks. By requiring a valid cryptographic signature *before* any firmware update is applied, we ensure the device cannot be co-opted into a botnet via malicious updates.
+## 🔒 Odak: Güvenli OTA (I4)
+**Güvenli OTA** sütunu, IoT saldırılarında en yaygın vektörlerden birini ele alır. Herhangi bir firmware güncellemesi uygulanmadan önce geçerli bir kriptografik imza zorunlu kılınarak, cihazın kötü niyetli güncellemeler yoluyla bir botnet'e dahil edilmesi engellenir.
 
-## 📡 Focus: MQTT Transport (I3)
-Transport layers in IoT-Shield-Arch prioritize confidentiality and integrity. We explicitly forbid anonymous logins and plain-text MQTT (TCP 1883) in favor of **MQTTS (TCP 8883)** with mandatory mutual TLS (mTLS).
+## 📡 Odak: MQTT Taşıma (I3)
+IoT-Shield-Arch'ta taşıma katmanları gizlilik ve bütünlüğe öncelik verir. Anonim girişleri ve şifresiz MQTT'yi (TCP 1883) kesinlikle yasaklıyoruz; bunun yerine zorunlu mutual TLS (mTLS) ile **MQTTS (TCP 8883)** kullanılmaktadır.

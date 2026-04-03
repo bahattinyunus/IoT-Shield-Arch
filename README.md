@@ -1,80 +1,74 @@
-# IoT-Shield-Arch | Enterprise IoT Security Reference
+# IoT-Shield-Arch | Kurumsal IoT Güvenlik Referansı
 
-![IoT Security Banner](assets/banner.png)
+![IoT Güvenlik Banner'ı](assets/banner.png)
 
-## 🛡️ Executive Summary
+## 🛡️ Yönetici Özeti
 
-**IoT-Shield-Arch** is a high-performance refence architecture designed to secure Internet of Things (IoT) ecosystems from the hardware to the cloud. This repository provides a strategic blueprint for implementing **Secure OTA (Over-the-Air) Updates**, **MQTT Protocol Hardening**, and **Hardware Root of Trust** mechanisms to mitigate risks highlighted in the **OWASP IoT Top 10**.
-
----
-
-## 🛠️ Core Pillars
-
-### 1. Secure Software Updates (OTA)
-Implementing a cryptographically secure update mechanism is the first line of defense against persistent threats.
-- **Differential Patching**: Minimizing bandwidth usage for low-power devices.
-- **PKI-based Code Signing**: Verification of firmware integrity using RSA-4096 or ECDSA (Curve P-256).
-- **Anti-Rollback Protection**: Ensuring a secure bootloader blocks downgrades to older, vulnerable firmware versions.
-
-### 2. Protocol Hardening (MQTT/TLS)
-Securing data-in-transit is critical for preventing eavesdropping and man-in-the-middle (MitM) attacks.
-- **TLS 1.3 Enforcement**: Modern cipher suites with Perfect Forward Secrecy (PFS).
-- **X.509 Device Certificates**: Unique identities for every node, eliminating shared secrets.
-- **Granular ACLs**: Implementing "Least Privilege" at the Broker level to strictly control Topic access.
-
-### 3. System Symmetery & Hardening
-- **Secure Boot**: Ensuring only signed code executes from the hardware level.
-- **Port Management**: Automated disabling of debug interfaces (JTAG, UART) in production builds.
-- **Memory Protection**: Utilizing MPUs/MMUs to isolate critical security tasks from application logic.
+**IoT-Shield-Arch**, donanımdan buluta kadar Nesnelerin İnterneti (IoT) ekosistemlerini güvence altına almak için tasarlanmış yüksek performanslı bir referans mimarisidir. Bu depo; **Güvenli OTA (Over-the-Air) Güncellemeleri**, **MQTT Protokolü Sertleştirme** ve **Donanım Tabanlı Güven Kökü (Hardware Root of Trust)** mekanizmalarını uygulamak için stratejik bir plan sunarak **OWASP IoT Top 10**'da belirtilen riskleri azaltmayı hedefler.
 
 ---
 
-## 📊 Architectural Flows
+## 🛠️ Temel Sütunlar
 
-### Secure OTA Verification Sequence
+### 1. Güvenli Yazılım Güncellemeleri (OTA)
+Kriptografik olarak güvenli bir güncelleme mekanizması, kalıcı tehditlere karşı ilk savunma hattıdır.
+- **Farklılıksal Yamama (Differential Patching)**: Düşük güçlü cihazlar için bant genişliği kullanımını minimize eder.
+- **PKI Tabanlı Kod İmzalama**: RSA-4096 veya ECDSA (Curve P-256) kullanarak firmware bütünlüğünün doğrulanması.
+- **Anti-Rollback Koruması**: Güvenli bootloader'ın, eski ve zafiyet barındıran firmware sürümlerine geri dönüşü (downgrade) engellemesi.
+
+### 2. Protokol Sertleştirme (MQTT/TLS)
+Taşınan verinin (data-in-transit) güvenliği, dinleme ve ortadaki adam (MitM) saldırılarını önlemek için kritiktir.
+- **TLS 1.3 Zorunluluğu**: Kusursuz İleri Gizlilik (Perfect Forward Secrecy - PFS) sağlayan modern şifreleme paketleri.
+- **X.509 Cihaz Sertifikaları**: Her düğüm için benzersiz kimlik tanımlaması ile paylaşılan sır (shared secret) riskinin ortadan kaldırılması.
+- **Granüler ACL'ler**: Broker seviyesinde "En Az Yetki" (Least Privilege) ilkesini uygulayarak Topic erişimlerini sıkı bir şekilde kontrol eder.
+
+### 3. Sistem Sertleştirme & Güvenliği
+- **Güvenli Önyükleme (Secure Boot)**: Cihazın sadece donanım seviyesinde imzalanmış kodları çalıştırmasını sağlar.
+- **Port Yönetimi**: Üretim aşamasında hata ayıklama arayüzlerinin (JTAG, UART) otomatik olarak devre dışı bırakılması.
+- **Bellek Koruması**: Kritik güvenlik görevlerini uygulama mantığından izole etmek için MPU/MMU kullanımı.
+
+---
+
+## 📊 Mimari Akışlar
+
+### Güvenli OTA Doğrulama Dizisi
 ```mermaid
 sequenceDiagram
-    participant Cloud as OEM Update Server
-    participant Device as IoT Device (Flash)
-    participant Boot as Secure Bootloader
+    participant Cloud as OEM Güncelleme Sunucusu
+    participant Device as IoT Cihazı (Flash)
+    participant Boot as Güvenli Bootloader
 
-    Cloud->>Device: Dispatch Signed Firmware Chunk
-    Device->>Device: Accumulate Image in Secondary Slot
-    Device->>Boot: Trigger Update Flag + Reset
-    Note over Boot: Hardware Root of Trust Initialization
-    Boot->>Boot: Verify Signature (ECDSA P-256)
-    alt Hash Matches Public Key
-        Boot->>Device: Execute Firmware Swap (A/B)
-        Boot->>Device: Boot Into New OS
-    else Signature Failure
-        Boot->>Device: Rollback to Safe/Golden Image
-        Boot->>Cloud: Report Integrity Violation
+    Cloud->>Device: İmzalı Firmware Parçasını Gönder
+    Device->>Device: İmajı İkincil Slot'ta Biriktir
+    Device->>Boot: Güncelleme Bayrağını Tetikle + Reset
+    Note over Boot: Donanım Güven Kökü (RoT) Başlatılıyor
+    Boot->>Boot: İmzayı Doğrula (ECDSA P-256)
+    alt Hash ve Public Key Eşleşiyor
+        Boot->>Device: Firmware Değişimi (A/B Swap)
+        Boot->>Device: Yeni İşletim Sistemini Başlat
+    else İmza Hatası
+        Boot->>Device: Güvenli/Altın İmaj'a Geri Dön
+        Boot->>Cloud: Bütünlük İhlalini Raporla
     end
 ```
 
 ---
 
-## 🇹🇷 Türkçe Özet
+## 📜 Uyumluluk ve Yönetişim
 
-**IoT-Shield-Arch**, Nesnelerin İnterneti (IoT) ekosistemlerinde uçtan uca güvenlik mimarilerini kapsayan profesyonel bir referans çalışmasıdır. Projenin temel amacı, kritik altyapılardan akıllı ev sistemlerine kadar geniş bir yelpazede IoT cihazlarını siber saldırılara karşı "zırhlandırmak" (hardening) için teknik bir kılavuz sunmaktır.
-
----
-
-## 📜 Compliance & Governance
-
-- [x] **OWASP IoT Top 10**: Comprehensive coverage of major vulnerabilities.
-- [x] **NIST IR 8259**: Alignment with foundational cybersecurity activities for IoT.
-- [ ] **ISO/IEC 27402**: (In progress) Cybersecurity and privacy for IoT devices.
+- [x] **OWASP IoT Top 10**: En yaygın 10 IoT zafiyetine karşı stratejik kapsama.
+- [x] **NIST IR 8259**: IoT cihazları için temel siber güvenlik faaliyetleri ile uyum.
+- [ ] **ISO/IEC 27402**: (Çalışma devam ediyor) IoT cihazları için siber güvenlik ve gizlilik standartları.
 
 ---
 
-## 👨‍💻 Developed By
+## 👨‍💻 Geliştirici
 
 **Bahattin Yunus Çetin**  
-*Systems Architect & Lead Researcher*  
+*Sistem Mimarı & Baş Araştırmacı*  
 [stardev.io/developers/bahattinyunus](https://stardev.io/developers/bahattinyunus) | [GitHub](https://github.com/arch-yunus)
 
 ---
 
-### 🛡️ License
-Distributed under the **MIT License**. See `LICENSE` for more information.
+### 🛡️ Lisans
+Bu proje **MIT Lisansı** altında dağıtılmaktadır. Daha fazla bilgi için `LICENSE` dosyasına bakınız.

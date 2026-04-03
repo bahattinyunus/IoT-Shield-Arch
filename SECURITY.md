@@ -1,30 +1,30 @@
-# Security Policy
+# Güvenlik Politikası
 
-## Supported Versions
+## Desteklenen Sürümler
 
-The following versions are currently supported with security updates:
+Şu anda aşağıdaki sürümler güvenlik güncellemeleriyle desteklenmektedir:
 
-| Version | Supported          |
+| Sürüm   | Destekleniyor      |
 | ------- | ------------------ |
-| v1.0.x  | ✅ Yes             |
-| v0.x    | ❌ No              |
+| v1.0.x  | ✅ Evet            |
+| v0.x    | ❌ Hayır           |
 
-## Reporting a Vulnerability
+## Bir Zafiyet Raporlama
 
-We take the security of this architecture very seriously. If you believe you have found a vulnerability, please report it immediately to facilitate a coordinated disclosure.
+Bu mimarinin güvenliğini son derece ciddiye alıyoruz. Eğer bir zafiyet bulduğunuzu düşünüyorsanız, lütfen koordineli bir açıklama sürecini kolaylaştırmak için hemen raporlayın.
 
-**Please do not report security vulnerabilities via public GitHub issues.**
+**Lütfen güvenlik açıklarını kamuya açık GitHub Issue'ları üzerinden raporlamayın.**
 
-### Disclosure Process
+### Açıklama Süreci
 
-1.  **Direct Contact**: Send a detailed report to the maintenance team via official channels at [stardev.io/developers/bahattinyunus](https://stardev.io/developers/bahattinyunus).
-2.  **Acknowledgement**: You will receive an acknowledgement of your report within 48-72 hours.
-3.  **Resolution**: A fix or mitigation strategy will be developed and integrated into the reference architecture.
-4.  **Public Notice**: Once the fix is verified and deployed, a public acknowledgement will be made (optional, depending on your preference).
+1.  **Doğrudan İletişim**: [stardev.io/developers/bahattinyunus](https://stardev.io/developers/bahattinyunus) adresindeki resmi kanallar üzerinden bakım ekibine detaylı bir rapor gönderin.
+2.  **Onaylanma**: Raporunuzun alındığına dair 48-72 saat içinde bir onay alacaksınız.
+3.  **Çözüm**: Bir düzeltme veya azaltma (mitigation) stratejisi geliştirilecek ve referans mimarisine entegre edilecektir.
+4.  **Kamuoyuna Duyuru**: Düzeltme doğrulandıktan ve yayınlandıktan sonra, tercihinize bağlı olarak kamuoyuna bir bilgilendirme yapılabilir.
 
-### What to Include in Your Report
-- A detailed description of the potential vulnerability.
-- A proof-of-concept (PoC) or steps to reproduce (if possible).
-- Impact assessment (how it affects IoT nodes, brokers, or cloud links).
+### Raporunuza Neler Dahil Edilmeli?
+- Potansiyel zafiyetin detaylı bir açıklaması.
+- Mümkünse bir kavram kanıtlama (PoC) veya yeniden üretme adımları.
+- Etki analizi (IoT düğümlerini, broker'ları veya bulut bağlantılarını nasıl etkilediği).
 
-Thank you for helping keep the IoT ecosystem secure.
+IoT ekosisteminin güvenli kalmasına yardımcı olduğunuz için teşekkür ederiz.
